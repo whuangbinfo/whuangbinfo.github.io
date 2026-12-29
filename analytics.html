@@ -204,6 +204,9 @@ permalink: /analytics/
     font-size: 0.95rem;
   }
 
+  /* display:grid above would otherwise override the hidden attribute. */
+  .analytics-empty[hidden] { display: none; }
+
   .analytics-note {
     font-size: 0.85rem;
     color: var(--muted);
