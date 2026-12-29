@@ -158,6 +158,19 @@ async function main() {
     .map(([id, v]) => ({ id, name: v.name, count: v.count }))
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 
+  // Leave the file untouched when the counts have not changed, so the daily
+  // workflow only commits (and redeploys) when there is something new.
+  // generated_at therefore means "last time the data changed".
+  try {
+    const prev = JSON.parse(readFileSync(OUT, "utf8"));
+    if (JSON.stringify(prev.locations) === JSON.stringify(locations)) {
+      console.log("fetch-visitors: counts unchanged; leaving visitors.json as is.");
+      return;
+    }
+  } catch (e) {
+    // missing or unreadable file -> write a fresh one
+  }
+
   const out = { generated_at: new Date().toISOString(), locations };
   mkdirSync(dirname(OUT), { recursive: true });
   writeFileSync(OUT, JSON.stringify(out, null, 2) + "\n");
