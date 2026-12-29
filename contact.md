@@ -1,6 +1,7 @@
 ---
 layout: page
 title: "Contact"
+permalink: /contact/
 ---
 {% include social-links.html %}
 {% include darkmode-toggle.html %}

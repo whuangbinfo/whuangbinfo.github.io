@@ -1,6 +1,7 @@
 ---
 layout: page
 title: "NHE6 in MM"
+permalink: /research/nhe6-mm/
 ---
 {% include social-links.html %}
 {% include darkmode-toggle.html %}

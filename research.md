@@ -1,6 +1,7 @@
 ---
 layout: page
 title: "Research"
+permalink: /research/
 ---
 {% include social-links.html %}
 {% include darkmode-toggle.html %}
