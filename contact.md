@@ -3,8 +3,7 @@ layout: page
 title: "Contact"
 permalink: /contact/
 ---
-{% include social-links.html %}
-{% include darkmode-toggle.html %}
+
 
 📍 **Location:** Houston, TX (Open to Relocation / Remote)  
 📧 **Email:** [winstonhyh@live.com](mailto:winstonhyh@live.com)  

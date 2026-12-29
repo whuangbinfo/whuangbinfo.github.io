@@ -3,8 +3,7 @@ layout: page
 title: "NHE6 in MM"
 permalink: /research/nhe6-mm/
 ---
-{% include social-links.html %}
-{% include darkmode-toggle.html %}
+
 
 # NHE6: an endosomal pH gate that keeps multiple myeloma alive under proteasome inhibition
 

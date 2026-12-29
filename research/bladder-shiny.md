@@ -3,8 +3,7 @@ layout: page
 title: "BladdeR Shiny App"
 permalink: /research/bladder-shiny/
 ---
-{% include social-links.html %}
-{% include darkmode-toggle.html %}
+
 
 # BladdeR (R Package & Shiny App)
 

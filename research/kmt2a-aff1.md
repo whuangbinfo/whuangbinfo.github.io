@@ -3,8 +3,7 @@ layout: page
 title: "In Silico Screening for KMT2A::AFF1"
 permalink: /research/kmt2a-aff1/
 ---
-{% include social-links.html %}
-{% include darkmode-toggle.html %}
+
 
 # FusionTarget: In Silico Screening for KMT2A::AFF1
 

@@ -3,8 +3,7 @@ layout: page
 title: "CAF Heterogeneity"
 permalink: /research/caf-heterogeneity/
 ---
-{% include social-links.html %}
-{% include darkmode-toggle.html %}
+
 
 # Cancer-Associated Fibroblast (CAF) Heterogeneity in Bladder Cancer
 

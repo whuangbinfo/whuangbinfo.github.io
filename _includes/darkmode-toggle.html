@@ -1,117 +1,31 @@
-<button id="darkmode-toggle" aria-label="Toggle dark mode">🌙</button>
+<button id="darkmode-toggle" class="theme-toggle" type="button"
+        aria-label="Toggle light / dark mode" title="Toggle light / dark mode">
+  <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+    <path fill="currentColor" d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+  </svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4.4" fill="currentColor" stroke="none"/>
+      <path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9"/>
+    </g>
+  </svg>
+</button>
 
 <script>
-  const toggle = document.getElementById('darkmode-toggle');
-  const currentTheme = localStorage.getItem('theme');
-  if (currentTheme === 'dark') document.body.classList.add('dark-mode');
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('darkmode-toggle');
+    if (!btn) return;
 
-  toggle.addEventListener('click', function () {
-    document.body.classList.toggle('dark-mode');
-    const theme = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
-    localStorage.setItem('theme', theme);
-  });
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) { /* private mode */ }
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var dark = saved ? saved === 'dark' : prefersDark;
+    root.classList.toggle('dark-mode', dark);
+
+    btn.addEventListener('click', function () {
+      var isDark = root.classList.toggle('dark-mode');
+      try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) { /* ignore */ }
+    });
+  })();
 </script>
-
-<style>
-  #darkmode-toggle {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    font-size: 1.3rem;
-    background: none;
-    border: none;
-    cursor: pointer;
-    z-index: 9999;
-  }
-
-  /* 0. Light-mode background (DNA helix) */
-  body {
-    background-color: #eaf4fb;
-    background-image: url("{{ '/assets/backgrounds/bg-light.svg' | relative_url }}");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-  }
-
-  /* 1. Base Dark Mode Body Fix */
-  body.dark-mode {
-    background-color: #121212 !important;
-    /* Dark-mode background: network (assets/backgrounds/bg-dark.svg) */
-    background-image: url("{{ '/assets/backgrounds/bg-dark.svg' | relative_url }}") !important;
-    color: #f0f0f0 !important;
-  }
-
-  body.dark-mode a {
-    color: #9cd9ff;
-  }
-
-  /* 2. Minima Header & Title Fixes */
-  body.dark-mode .site-header {
-    background-color: #121212 !important;
-    border-top-color: #333 !important;
-  }
-
-  body.dark-mode .site-title,
-  body.dark-mode .site-title:visited,
-  body.dark-mode .site-header .site-title {
-    color: #ffffff !important;
-  }
-
-  /* 3. Navigation Links */
-  body.dark-mode .site-nav .page-link {
-    color: #f0f0f0 !important;
-  }
-
-  body.dark-mode .site-nav .page-link:hover {
-    color: #9cd9ff !important;
-  }
-
-  /* 4. Mobile Menu Icon */
-  body.dark-mode .site-nav .menu-icon svg path {
-    fill: #f0f0f0 !important;
-  }
-  
-  /* 5. Icon Inversion (Socials/Logos) */
-  body.dark-mode .social-links img, 
-  body.dark-mode .footer-col-1 img, 
-  body.dark-mode .svg-icon {
-    filter: invert(1) brightness(2);
-  }
-
-  /* 6. Mobile Responsiveness */
-  @media screen and (max-width: 600px) {
-    #darkmode-toggle {
-      top: 0.8rem;
-      right: 3.5rem;
-    }
-  } 
-
-  /* 7. Smooth Transition */
-  body, .site-header, .site-title, .page-link {
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
-
-  /* 8. MOBILE DROPDOWN DARK MODE FIX */
-  @media screen and (max-width: 600px) {
-    /* This targets the white box specifically on mobile */
-    body.dark-mode .site-nav .trigger {
-      background-color: #121212 !important; /* Matches your dark body */
-      border: 1px solid #333 !important;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.5);
-    }
-
-    /* Ensure the links inside the dropdown stay light */
-    body.dark-mode .site-nav .page-link {
-      color: #f0f0f0 !important;
-      display: block;
-      padding: 10px;
-    }
-
-    /* Hover state for the dropdown links */
-    body.dark-mode .site-nav .page-link:hover {
-      background-color: #252525 !important;
-      color: #9cd9ff !important;
-    }
-  }
-</style>

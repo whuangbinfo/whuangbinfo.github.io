@@ -4,8 +4,7 @@ title: CV
 permalink: /cv/
 ---
 
-{% include social-links.html %}
-{% include darkmode-toggle.html %}
+
 
 <div class="cv-header">
   <h1>Yung Hsing (Winston) Huang, Ph.D., M.Sc.</h1>

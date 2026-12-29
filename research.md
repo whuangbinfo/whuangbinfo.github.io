@@ -3,8 +3,7 @@ layout: page
 title: "Research"
 permalink: /research/
 ---
-{% include social-links.html %}
-{% include darkmode-toggle.html %}
+
 
 My research spans the tumour microenvironment of bladder cancer, endosomal and metabolic vulnerabilities in multiple myeloma, and computational drug-repurposing frameworks — bridging wet-lab oncology pathology with multi-omics and spatial bioinformatics.
 

@@ -3,8 +3,7 @@ layout: page
 title: "Myelopoiesis Shift"
 permalink: /research/myelopoiesis-shift/
 ---
-{% include social-links.html %}
-{% include darkmode-toggle.html %}
+
 
 # Chemotherapy-Induced Pyroptosis Skews Myelopoiesis
 
