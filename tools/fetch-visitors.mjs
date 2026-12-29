@@ -77,7 +77,14 @@ function buildStart() {
 }
 
 async function main() {
-  const site = (process.env.GOATCOUNTER_SITE || "").trim();
+  // Accept the bare site code as well as a pasted dashboard URL/host
+  // ("https://acme.goatcounter.com/" -> "acme").
+  const site = (process.env.GOATCOUNTER_SITE || "")
+    .trim()
+    .replace(/^https?:\/\//i, "")
+    .replace(/[/?#].*$/, "")
+    .replace(/\.goatcounter\.com$/i, "")
+    .toLowerCase();
   const token = (process.env.GOATCOUNTER_TOKEN || "").trim();
 
   // No-op when unconfigured, so the scheduled workflow never fails before the
@@ -99,7 +106,10 @@ async function main() {
     const res = await fetch(base + path, { headers: { authorization: `Basic ${auth}` } });
     if (!res.ok) {
       const body = await res.text().catch(() => "");
-      throw new Error(`API ${path} returned ${res.status} ${body.slice(0, 200)}`);
+      const text = body.replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+      throw new Error(
+        `API ${path} returned ${res.status} (site code is ${site.length} chars, token is ${token.length} chars) ${text.slice(0, 300)}`
+      );
     }
     return res;
   };
