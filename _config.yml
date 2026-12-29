@@ -12,11 +12,10 @@ email: "winstonhyh@live.com"
 location: "Houston, TX"
 phone: "(832) 664-1350"
 github: "whuangbinfo"
-linkedin: "yung-hsing-huang"
+linkedin: "winston-huang-yh"
 
 header_pages:
   - about.md
   - research.md
-  - projects.md
   - cv.md
   - contact.md

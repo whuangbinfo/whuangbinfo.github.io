@@ -8,16 +8,32 @@ permalink: /cv/
 {% include darkmode-toggle.html %}
 
 <div class="cv-header">
-  <h1>Yung Hsing (Winston) Huang</h1>
-  <p><strong>Research Scientist / Bioinformatician</strong></p>
-  <p>Houston, TX | (832) 664-1350 | winstonhyh@live.com<br>
-     Lawful Permanent Resident (USA) | Canadian Citizen</p>
+  <h1>Yung Hsing (Winston) Huang, Ph.D., M.Sc.</h1>
+  <p><strong>Translational Research Scientist & Bioinformatician</strong></p>
+  <p>Houston, TX (Open to Relocation / Remote) | (832) 664-1350 | winstonhyh@live.com<br>
+     <a href="https://www.linkedin.com/in/winston-huang-yh/" target="_blank">LinkedIn</a> |
+     <a href="https://scholar.google.com/citations?user=Fj1pkq0AAAAJ&hl=en" target="_blank">Google Scholar</a> |
+     <a href="https://github.com/whuangbinfo" target="_blank">GitHub</a><br>
+     U.S. Lawful Permanent Resident (Green Card) | Canadian Citizen</p>
 </div>
 
 <h2>Summary</h2>
 <ul>
-  <li>8 years of academic and industrial research experience; 3 years in bioinformatics.</li>
-  <li>Expertise: RNA editing, epigenetics, spatial transcriptomics (Xenium), single-cell multi-omics, gene signature development.</li>
+  <li>Translational Research Scientist and Bioinformatician with 8+ years of combined academic and biopharma industry R&D experience (including 3+ years of dedicated full-time bioinformatics).</li>
+  <li>Bridges wet-lab oncology pathology and 3D organ-on-chip pharmacology with multi-omics data analysis—spanning 10x Xenium spatial transcriptomics (>1M cells), single-cell multi-omics, translatomics, and DNA methylomes.</li>
+  <li>Proven track record of validating therapeutic targets (NHE6), co-inventing prognostic signatures (CASCADE), and delivering actionable biomarker insights for clinical cohorts and pharmaceutical R&D programs.</li>
+</ul>
+
+<h2>Core Competencies</h2>
+<ul>
+  <li><strong>Multi-Omics & Spatial Bioinformatics:</strong> Spatial transcriptomics (10x Xenium 5K), single-cell multi-omics (scRNA-seq, scATAC-seq), bulk & single-cell TCR repertoire sequencing, DNA methylation (WGBS, EM-seq), translatomics (Ribo-seq, RPS2-rABE editome-seq), survival modeling (Cox proportional hazards), ligand-receptor interaction analysis, and public cohort mining (TCGA, GEO, EMBL-EBI).</li>
+  <li><strong>Computational Tools & Workflows:</strong> Python, R (Seurat, Scanpy, Bioconductor, R/Shiny), Bash/Linux, SLURM/HPC cluster computing, Git/GitHub, and local LLM workflow automation for literature/data processing.</li>
+  <li><strong>Wet-Lab & Preclinical Validation:</strong> 3D organ-on-chip drug screening models, in vitro / in vivo oncology models, immunohistochemistry (IHC), quantitative PCR (qPCR), quantitative imaging, and in silico structural docking/drug repurposing.</li>
+</ul>
+
+<h2>Patent</h2>
+<ul>
+  <li>Pyroptosis-Associated Gene Signature (CASCADE) for Predicting Treatment Response in Bladder Cancer — Filed internally at Houston Methodist Research Institute (#DISC2025014).</li>
 </ul>
 
 <h2>Work Experience</h2>
@@ -28,15 +44,12 @@ permalink: /cv/
   <li>Leveraging SLURM cloud computing to manage multi-omics and end-to-end bioinformatics pipelines for RNAseq, ATACseq, WGBS, EMseq, RPS2-rABE editome seq.</li>
   <li>Translatome analysis utilizing RPS2-rABE editome and RNA transcriptome.</li>
   <li>Multiomics analysis involving single-cell RNAseq and ATACseq.</li>
-  <li>Building AI model to predict RPS2-rABE editome from bulk RNAseq datasets to provide insight on translation status at gene levels.</li>
   <li>DNA methylatome analysis using WGBS and EM-seq.</li>
 </ul>
 
 <h3>Bioinformatician — Houston Methodist Research Institute | Houston, TX | 02/2024–07/2026</h3>
 <p><em>Spatial Omics Core and Chan Lab</em></p>
 <ul>
-  <li>Integrating Xenium spatial transcriptomics with single-cell T-cell repertoire sequencing from a phase II clinical trial (manuscript in preparation).</li>
-  <li>Architected SLURM-based workflows to process large-scale Xenium datasets (>10⁶ cells).</li>
   <li>Developed HMRIBladdeR, an R/Shiny app for gene/signature prognostic assessment in public bladder cancer cohorts.</li>
   <li>Analyzed single-cell RNA-seq and Xenium spatial data to characterize CAF heterogeneity in non-muscle-invasive vs. muscle-invasive bladder cancer (Gao et al., Sci Adv, 2025; manuscript in preparation).</li>
   <li>Developed a Caspase-1-driven pyroptosis gene signature using Cox models and visualized the intratumoral pyroptotic niche via Xenium spatial transcriptomics (Wong et al., Nat Commun, 2026).</li>
@@ -47,16 +60,15 @@ permalink: /cv/
 
 <h3>Bioengineer — Systemic Bio (3D Systems) | Houston, TX | 06/2022–11/2023</h3>
 <ul>
-  <li>Designed experimental workflows generating high-content data (viability, proteomics, transcriptomics) for organ-on-chip drug screening.</li>
-  <li>Built standardized analysis pipelines to process and visualize multi-modal assay data for drug efficacy/toxicity profiling.</li>
-  <li>Partnered with major pharma stakeholders on million-scale funded projects; translated complex outputs into actionable preclinical insights.</li>
-  <li>Evaluated biomaterial biocompatibility using IHC/qPCR, bridging material science and biological validation.</li>
+  <li>Partnered directly with pharmaceutical R&D stakeholders on multimillion-dollar funded programs, translating high-content organ-on-chip assay readouts into preclinical drug efficacy and toxicity insights.</li>
+  <li>Designed end-to-end experimental workflows and developed standardized analysis and visualization pipelines across multi-modal datasets (cell viability, proteomics, transcriptomics) for 3D microphysiological drug screening models.</li>
+  <li>Evaluated biomaterial biocompatibility and drug response mechanisms using quantitative imaging, immunohistochemistry (IHC), and qPCR, bridging bioengineering with molecular pathology.</li>
 </ul>
 
 <h3>Postdoctoral Fellow — Houston Methodist Research Institute | Houston, TX | 04/2019–05/2022</h3>
 <ul>
   <li>Identified NHE6 as a therapeutic target to improve therapy efficacy in resistant multiple myeloma (Huang et al., Drug Res Updates, 2026).</li>
-  <li>Wrote and generated preliminary data for a funded CPRIT grant: “Targeting NHE6 to improve clinical efficacy of daratumumab in myeloma” (RP220639).</li>
+  <li>Wrote and generated preliminary data for a funded CPRIT grant: "Targeting NHE6 to improve clinical efficacy of daratumumab in myeloma" (RP220639).</li>
 </ul>
 
 <h2>Education & Training</h2>
@@ -67,19 +79,6 @@ permalink: /cv/
       Developed 3D cell culture models for myeloma therapy assessment (Huang et al., Cancers, 2018; Huang et al., Cancers, 2021).<br>
       Developed anti-CD38-conjugated nanoparticles encapsulating STAT3 inhibitor for multiple myeloma (Huang et al., Cancers, 2019).</li>
   <li><strong>BSc.(Hon.) Biochemistry</strong> — University of British Columbia</li>
-</ul>
-
-<h2>Patent</h2>
-<ul>
-  <li>Pyroptosis-Associated Gene Signature (CASCADE) for Predicting Treatment Response in Bladder Cancer — Filed internally at Houston Methodist Research Institute (#DISC2025014).</li>
-</ul>
-
-<h2>Core Skills</h2>
-<ul>
-  <li><strong>Languages/Tools:</strong> R (Bioconductor), Python, Linux/Bash, SLURM/HPC, GitHub.</li>
-  <li><strong>NGS Analyses:</strong> bulk RNA-seq, scRNA-seq, spatial transcriptomics (Xenium), TCR-seq, ribo-seq, ATAC-seq, WGBS/EM-seq.</li>
-  <li><strong>Bioinformatics:</strong> Gene signature development, in silico drug screening/docking, public dataset mining (TCGA, GEO, EMBL-EBI).</li>
-  <li><strong>Other:</strong> Automation with local LLMs; knowledge of wet-lab techniques.</li>
 </ul>
 
 <h2>Selected Publications</h2>

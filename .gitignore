@@ -1,0 +1,6 @@
+_site/
+.jekyll-cache/
+.jekyll-metadata
+vendor/
+*.gem
+Winston_Huang_Resume_v6.docx
