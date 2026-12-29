@@ -25,7 +25,7 @@ permalink: /cv/
 
 <h2>Core Competencies</h2>
 <ul>
-  <li><strong>Multi-Omics & Spatial Bioinformatics:</strong> Spatial transcriptomics (10x Xenium 5K), single-cell multi-omics (scRNA-seq, scATAC-seq), bulk & single-cell TCR repertoire sequencing, DNA methylation (WGBS, EM-seq), translatomics (Ribo-seq, RPS2-rABE editome-seq), survival modeling (Cox proportional hazards), ligand-receptor interaction analysis, and public cohort mining (TCGA, GEO, EMBL-EBI).</li>
+  <li><strong>Multi-Omics & Spatial Bioinformatics:</strong> Spatial transcriptomics (10x Xenium 5K), single-cell multi-omics (scRNA-seq, scATAC-seq), DNA methylation (WGBS, EM-seq), translatomics (Ribo-seq, RPS2-rABE editome-seq), survival modeling (Cox proportional hazards), ligand-receptor interaction analysis, and public cohort mining (TCGA, GEO, EMBL-EBI).</li>
   <li><strong>Computational Tools & Workflows:</strong> Python, R (Seurat, Scanpy, Bioconductor, R/Shiny), Bash/Linux, SLURM/HPC cluster computing, Git/GitHub, and local LLM workflow automation for literature/data processing.</li>
   <li><strong>Wet-Lab & Preclinical Validation:</strong> 3D organ-on-chip drug screening models, in vitro / in vivo oncology models, immunohistochemistry (IHC), quantitative PCR (qPCR), quantitative imaging, and in silico structural docking/drug repurposing.</li>
 </ul>
@@ -49,7 +49,7 @@ permalink: /cv/
 <h3>Bioinformatician — Houston Methodist Research Institute | Houston, TX | 02/2024–07/2026</h3>
 <p><em>Spatial Omics Core and Chan Lab</em></p>
 <ul>
-  <li>Developed HMRIBladdeR, an R/Shiny app for gene/signature prognostic assessment in public bladder cancer cohorts.</li>
+  <li>Developed BladdeR, an R/Shiny app for gene/signature prognostic assessment in public bladder cancer cohorts.</li>
   <li>Analyzed single-cell RNA-seq and Xenium spatial data to characterize CAF heterogeneity in non-muscle-invasive vs. muscle-invasive bladder cancer (Gao et al., Sci Adv, 2025; manuscript in preparation).</li>
   <li>Developed a Caspase-1-driven pyroptosis gene signature using Cox models and visualized the intratumoral pyroptotic niche via Xenium spatial transcriptomics (Wong et al., Nat Commun, 2026).</li>
   <li>Characterized therapy-induced senescent tumor cell niches and ligand-receptor interactions in minimal residual disease using Xenium data (Liu et al., Nat Commun, under revision).</li>
