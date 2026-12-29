@@ -1,0 +1,1234 @@
+[
+ {
+  "iso": "FJ",
+  "name": "Fiji",
+  "admin": "Fiji",
+  "x": 894.7,
+  "y": 254.6
+ },
+ {
+  "iso": "TZ",
+  "name": "Tanzania",
+  "admin": "United Republic of Tanzania",
+  "x": 534.6,
+  "y": 223.4
+ },
+ {
+  "iso": "EH",
+  "name": "W. Sahara",
+  "admin": "Western Sahara",
+  "x": 415.9,
+  "y": 155.2
+ },
+ {
+  "iso": "CA",
+  "name": "Canada",
+  "admin": "Canada",
+  "x": 184.8,
+  "y": 64.6
+ },
+ {
+  "iso": "US",
+  "name": "United States of America",
+  "admin": "United States of America",
+  "x": 203.9,
+  "y": 111.4
+ },
+ {
+  "iso": "KZ",
+  "name": "Kazakhstan",
+  "admin": "Kazakhstan",
+  "x": 621.9,
+  "y": 88.3
+ },
+ {
+  "iso": "UZ",
+  "name": "Uzbekistan",
+  "admin": "Uzbekistan",
+  "x": 609.3,
+  "y": 105.6
+ },
+ {
+  "iso": "PG",
+  "name": "Papua New Guinea",
+  "admin": "Papua New Guinea",
+  "x": 808.1,
+  "y": 224.7
+ },
+ {
+  "iso": "ID",
+  "name": "Indonesia",
+  "admin": "Indonesia",
+  "x": 734.9,
+  "y": 212.6
+ },
+ {
+  "iso": "AR",
+  "name": "Argentina",
+  "admin": "Argentina",
+  "x": 291.2,
+  "y": 285.4
+ },
+ {
+  "iso": "CL",
+  "name": "Chile",
+  "admin": "Chile",
+  "x": 267.8,
+  "y": 324
+ },
+ {
+  "iso": "CD",
+  "name": "Dem. Rep. Congo",
+  "admin": "Democratic Republic of the Congo",
+  "x": 508.5,
+  "y": 213.7
+ },
+ {
+  "iso": "SO",
+  "name": "Somalia",
+  "admin": "Somalia",
+  "x": 558.2,
+  "y": 203.3
+ },
+ {
+  "iso": "KE",
+  "name": "Kenya",
+  "admin": "Kenya",
+  "x": 544.7,
+  "y": 209
+ },
+ {
+  "iso": "SD",
+  "name": "Sudan",
+  "admin": "Sudan",
+  "x": 523.6,
+  "y": 169.1
+ },
+ {
+  "iso": "TD",
+  "name": "Chad",
+  "admin": "Chad",
+  "x": 498,
+  "y": 167.8
+ },
+ {
+  "iso": "HT",
+  "name": "Haiti",
+  "admin": "Haiti",
+  "x": 269.7,
+  "y": 161.9
+ },
+ {
+  "iso": "DO",
+  "name": "Dominican Rep.",
+  "admin": "Dominican Republic",
+  "x": 272.6,
+  "y": 162.4
+ },
+ {
+  "iso": "RU",
+  "name": "Russia",
+  "admin": "Russia",
+  "x": 680.1,
+  "y": 53.1
+ },
+ {
+  "iso": "BS",
+  "name": "Bahamas",
+  "admin": "The Bahamas",
+  "x": 255,
+  "y": 148.3
+ },
+ {
+  "iso": "FK",
+  "name": "Falkland Is.",
+  "admin": "Falkland Islands",
+  "x": 303.7,
+  "y": 339
+ },
+ {
+  "iso": "NO",
+  "name": "Norway",
+  "admin": "Norway",
+  "x": 471.4,
+  "y": 57.4
+ },
+ {
+  "iso": "GL",
+  "name": "Greenland",
+  "admin": "Greenland",
+  "x": 357,
+  "y": 22.3
+ },
+ {
+  "iso": "TF",
+  "name": "Fr. S. Antarctic Lands",
+  "admin": "French Southern and Antarctic Lands",
+  "x": 623.1,
+  "y": 333.3
+ },
+ {
+  "iso": "TL",
+  "name": "Timor-Leste",
+  "admin": "East Timor",
+  "x": 763.5,
+  "y": 232.3
+ },
+ {
+  "iso": "ZA",
+  "name": "South Africa",
+  "admin": "South Africa",
+  "x": 507.7,
+  "y": 285.5
+ },
+ {
+  "iso": "LS",
+  "name": "Lesotho",
+  "admin": "Lesotho",
+  "x": 520.9,
+  "y": 283.7
+ },
+ {
+  "iso": "MX",
+  "name": "Mexico",
+  "admin": "Mexico",
+  "x": 195.1,
+  "y": 150.9
+ },
+ {
+  "iso": "UY",
+  "name": "Uruguay",
+  "admin": "Uruguay",
+  "x": 309.9,
+  "y": 291.9
+ },
+ {
+  "iso": "BR",
+  "name": "Brazil",
+  "admin": "Brazil",
+  "x": 327.5,
+  "y": 241.2
+ },
+ {
+  "iso": "BO",
+  "name": "Bolivia",
+  "admin": "Bolivia",
+  "x": 288.4,
+  "y": 252.3
+ },
+ {
+  "iso": "PE",
+  "name": "Peru",
+  "admin": "Peru",
+  "x": 268.2,
+  "y": 243.4
+ },
+ {
+  "iso": "CO",
+  "name": "Colombia",
+  "admin": "Colombia",
+  "x": 266.3,
+  "y": 201.7
+ },
+ {
+  "iso": "PA",
+  "name": "Panama",
+  "admin": "Panama",
+  "x": 247.1,
+  "y": 189.2
+ },
+ {
+  "iso": "CR",
+  "name": "Costa Rica",
+  "admin": "Costa Rica",
+  "x": 239.8,
+  "y": 184.7
+ },
+ {
+  "iso": "NI",
+  "name": "Nicaragua",
+  "admin": "Nicaragua",
+  "x": 237.5,
+  "y": 178.3
+ },
+ {
+  "iso": "HN",
+  "name": "Honduras",
+  "admin": "Honduras",
+  "x": 232.3,
+  "y": 173.1
+ },
+ {
+  "iso": "SV",
+  "name": "El Salvador",
+  "admin": "El Salvador",
+  "x": 226.9,
+  "y": 175.2
+ },
+ {
+  "iso": "GT",
+  "name": "Guatemala",
+  "admin": "Guatemala",
+  "x": 224,
+  "y": 172.4
+ },
+ {
+  "iso": "BZ",
+  "name": "Belize",
+  "admin": "Belize",
+  "x": 228.2,
+  "y": 167.6
+ },
+ {
+  "iso": "VE",
+  "name": "Venezuela",
+  "admin": "Venezuela",
+  "x": 289.8,
+  "y": 192.6
+ },
+ {
+  "iso": "GY",
+  "name": "Guyana",
+  "admin": "Guyana",
+  "x": 302.4,
+  "y": 195.7
+ },
+ {
+  "iso": "SR",
+  "name": "Suriname",
+  "admin": "Suriname",
+  "x": 310,
+  "y": 199.7
+ },
+ {
+  "iso": "FR",
+  "name": "France",
+  "admin": "France",
+  "x": 455.8,
+  "y": 93.1
+ },
+ {
+  "iso": "EC",
+  "name": "Ecuador",
+  "admin": "Ecuador",
+  "x": 254.1,
+  "y": 213
+ },
+ {
+  "iso": "PR",
+  "name": "Puerto Rico",
+  "admin": "Puerto Rico",
+  "x": 282.6,
+  "y": 164.4
+ },
+ {
+  "iso": "JM",
+  "name": "Jamaica",
+  "admin": "Jamaica",
+  "x": 256.6,
+  "y": 164.7
+ },
+ {
+  "iso": "CU",
+  "name": "Cuba",
+  "admin": "Cuba",
+  "x": 254.7,
+  "y": 155.8
+ },
+ {
+  "iso": "ZW",
+  "name": "Zimbabwe",
+  "admin": "Zimbabwe",
+  "x": 524.4,
+  "y": 257.2
+ },
+ {
+  "iso": "BW",
+  "name": "Botswana",
+  "admin": "Botswana",
+  "x": 510.6,
+  "y": 264.6
+ },
+ {
+  "iso": "NA",
+  "name": "Namibia",
+  "admin": "Namibia",
+  "x": 493,
+  "y": 260.6
+ },
+ {
+  "iso": "SN",
+  "name": "Senegal",
+  "admin": "Senegal",
+  "x": 413.6,
+  "y": 172.4
+ },
+ {
+  "iso": "ML",
+  "name": "Mali",
+  "admin": "Mali",
+  "x": 445.7,
+  "y": 162.8
+ },
+ {
+  "iso": "MR",
+  "name": "Mauritania",
+  "admin": "Mauritania",
+  "x": 425.3,
+  "y": 161.8
+ },
+ {
+  "iso": "BJ",
+  "name": "Benin",
+  "admin": "Benin",
+  "x": 456.1,
+  "y": 183.6
+ },
+ {
+  "iso": "NE",
+  "name": "Niger",
+  "admin": "Niger",
+  "x": 475.6,
+  "y": 166.1
+ },
+ {
+  "iso": "NG",
+  "name": "Nigeria",
+  "admin": "Nigeria",
+  "x": 468.9,
+  "y": 186.3
+ },
+ {
+  "iso": "CM",
+  "name": "Cameroon",
+  "admin": "Cameroon",
+  "x": 480.6,
+  "y": 198.1
+ },
+ {
+  "iso": "TG",
+  "name": "Togo",
+  "admin": "Togo",
+  "x": 452.5,
+  "y": 187.7
+ },
+ {
+  "iso": "GH",
+  "name": "Ghana",
+  "admin": "Ghana",
+  "x": 446.8,
+  "y": 192.4
+ },
+ {
+  "iso": "CI",
+  "name": "Côte d'Ivoire",
+  "admin": "Ivory Coast",
+  "x": 436,
+  "y": 191.4
+ },
+ {
+  "iso": "GN",
+  "name": "Guinea",
+  "admin": "Guinea",
+  "x": 425.4,
+  "y": 183.9
+ },
+ {
+  "iso": "GW",
+  "name": "Guinea-Bissau",
+  "admin": "Guinea-Bissau",
+  "x": 412,
+  "y": 180.1
+ },
+ {
+  "iso": "LR",
+  "name": "Liberia",
+  "admin": "Liberia",
+  "x": 424.5,
+  "y": 192.5
+ },
+ {
+  "iso": "SL",
+  "name": "Sierra Leone",
+  "admin": "Sierra Leone",
+  "x": 420.3,
+  "y": 189
+ },
+ {
+  "iso": "BF",
+  "name": "Burkina Faso",
+  "admin": "Burkina Faso",
+  "x": 447.6,
+  "y": 177.8
+ },
+ {
+  "iso": "CF",
+  "name": "Central African Rep.",
+  "admin": "Central African Republic",
+  "x": 503.8,
+  "y": 193.2
+ },
+ {
+  "iso": "CG",
+  "name": "Congo",
+  "admin": "Republic of the Congo",
+  "x": 489.4,
+  "y": 209.6
+ },
+ {
+  "iso": "GA",
+  "name": "Gabon",
+  "admin": "Gabon",
+  "x": 477.8,
+  "y": 212.1
+ },
+ {
+  "iso": "GQ",
+  "name": "Eq. Guinea",
+  "admin": "Equatorial Guinea",
+  "x": 476.6,
+  "y": 205.9
+ },
+ {
+  "iso": "ZM",
+  "name": "Zambia",
+  "admin": "Zambia",
+  "x": 515.3,
+  "y": 247.2
+ },
+ {
+  "iso": "MW",
+  "name": "Malawi",
+  "admin": "Malawi",
+  "x": 534.2,
+  "y": 243.4
+ },
+ {
+  "iso": "MZ",
+  "name": "Mozambique",
+  "admin": "Mozambique",
+  "x": 544.7,
+  "y": 245.1
+ },
+ {
+  "iso": "SZ",
+  "name": "eSwatini",
+  "admin": "eSwatini",
+  "x": 528.4,
+  "y": 276.4
+ },
+ {
+  "iso": "AO",
+  "name": "Angola",
+  "admin": "Angola",
+  "x": 494.7,
+  "y": 241.1
+ },
+ {
+  "iso": "BI",
+  "name": "Burundi",
+  "admin": "Burundi",
+  "x": 524.7,
+  "y": 218.6
+ },
+ {
+  "iso": "IL",
+  "name": "Israel",
+  "admin": "Israel",
+  "x": 537.3,
+  "y": 132.8
+ },
+ {
+  "iso": "LB",
+  "name": "Lebanon",
+  "admin": "Lebanon",
+  "x": 540.3,
+  "y": 124.3
+ },
+ {
+  "iso": "MG",
+  "name": "Madagascar",
+  "admin": "Madagascar",
+  "x": 566.3,
+  "y": 255.5
+ },
+ {
+  "iso": "PS",
+  "name": "Palestine",
+  "admin": "Palestine",
+  "x": 538.2,
+  "y": 130
+ },
+ {
+  "iso": "GM",
+  "name": "Gambia",
+  "admin": "Gambia",
+  "x": 409.9,
+  "y": 176.6
+ },
+ {
+  "iso": "TN",
+  "name": "Tunisia",
+  "admin": "Tunisia",
+  "x": 472.4,
+  "y": 125.4
+ },
+ {
+  "iso": "DZ",
+  "name": "Algeria",
+  "admin": "Algeria",
+  "x": 458.8,
+  "y": 139.8
+ },
+ {
+  "iso": "JO",
+  "name": "Jordan",
+  "admin": "Jordan",
+  "x": 540.7,
+  "y": 133.2
+ },
+ {
+  "iso": "AE",
+  "name": "United Arab Emirates",
+  "admin": "United Arab Emirates",
+  "x": 586.6,
+  "y": 150.9
+ },
+ {
+  "iso": "QA",
+  "name": "Qatar",
+  "admin": "Qatar",
+  "x": 577.9,
+  "y": 146.5
+ },
+ {
+  "iso": "KW",
+  "name": "Kuwait",
+  "admin": "Kuwait",
+  "x": 568.9,
+  "y": 136.2
+ },
+ {
+  "iso": "IQ",
+  "name": "Iraq",
+  "admin": "Iraq",
+  "x": 558.1,
+  "y": 126.9
+ },
+ {
+  "iso": "OM",
+  "name": "Oman",
+  "admin": "Oman",
+  "x": 593.3,
+  "y": 155.2
+ },
+ {
+  "iso": "VU",
+  "name": "Vanuatu",
+  "admin": "Vanuatu",
+  "x": 867.3,
+  "y": 248.3
+ },
+ {
+  "iso": "KH",
+  "name": "Cambodia",
+  "admin": "Cambodia",
+  "x": 710.7,
+  "y": 178.2
+ },
+ {
+  "iso": "TH",
+  "name": "Thailand",
+  "admin": "Thailand",
+  "x": 704.6,
+  "y": 170.7
+ },
+ {
+  "iso": "LA",
+  "name": "Laos",
+  "admin": "Laos",
+  "x": 706.2,
+  "y": 160.7
+ },
+ {
+  "iso": "MM",
+  "name": "Myanmar",
+  "admin": "Myanmar",
+  "x": 689.8,
+  "y": 155.9
+ },
+ {
+  "iso": "VN",
+  "name": "Vietnam",
+  "admin": "Vietnam",
+  "x": 713.6,
+  "y": 156.6
+ },
+ {
+  "iso": "KP",
+  "name": "North Korea",
+  "admin": "North Korea",
+  "x": 765.8,
+  "y": 110.4
+ },
+ {
+  "iso": "KR",
+  "name": "South Korea",
+  "admin": "South Korea",
+  "x": 770.2,
+  "y": 119.2
+ },
+ {
+  "iso": "MN",
+  "name": "Mongolia",
+  "admin": "Mongolia",
+  "x": 713,
+  "y": 94.1
+ },
+ {
+  "iso": "IN",
+  "name": "India",
+  "admin": "India",
+  "x": 647,
+  "y": 152.5
+ },
+ {
+  "iso": "BD",
+  "name": "Bangladesh",
+  "admin": "Bangladesh",
+  "x": 674.9,
+  "y": 149.8
+ },
+ {
+  "iso": "BT",
+  "name": "Bhutan",
+  "admin": "Bhutan",
+  "x": 675,
+  "y": 141.2
+ },
+ {
+  "iso": "NP",
+  "name": "Nepal",
+  "admin": "Nepal",
+  "x": 654.8,
+  "y": 137.1
+ },
+ {
+  "iso": "PK",
+  "name": "Pakistan",
+  "admin": "Pakistan",
+  "x": 621.5,
+  "y": 137
+ },
+ {
+  "iso": "AF",
+  "name": "Afghanistan",
+  "admin": "Afghanistan",
+  "x": 616.3,
+  "y": 124.2
+ },
+ {
+  "iso": "TJ",
+  "name": "Tajikistan",
+  "admin": "Tajikistan",
+  "x": 631.5,
+  "y": 114.3
+ },
+ {
+  "iso": "KG",
+  "name": "Kyrgyzstan",
+  "admin": "Kyrgyzstan",
+  "x": 635.9,
+  "y": 105.9
+ },
+ {
+  "iso": "TM",
+  "name": "Turkmenistan",
+  "admin": "Turkmenistan",
+  "x": 597.2,
+  "y": 110.8
+ },
+ {
+  "iso": "IR",
+  "name": "Iran",
+  "admin": "Iran",
+  "x": 588.6,
+  "y": 129
+ },
+ {
+  "iso": "SY",
+  "name": "Syria",
+  "admin": "Syria",
+  "x": 545.3,
+  "y": 122.5
+ },
+ {
+  "iso": "AM",
+  "name": "Armenia",
+  "admin": "Armenia",
+  "x": 561.6,
+  "y": 108.6
+ },
+ {
+  "iso": "SE",
+  "name": "Sweden",
+  "admin": "Sweden",
+  "x": 494.9,
+  "y": 46.5
+ },
+ {
+  "iso": "BY",
+  "name": "Belarus",
+  "admin": "Belarus",
+  "x": 520.9,
+  "y": 75.6
+ },
+ {
+  "iso": "UA",
+  "name": "Ukraine",
+  "admin": "Ukraine",
+  "x": 531.8,
+  "y": 87.2
+ },
+ {
+  "iso": "PL",
+  "name": "Poland",
+  "admin": "Poland",
+  "x": 499.9,
+  "y": 80.2
+ },
+ {
+  "iso": "AT",
+  "name": "Austria",
+  "admin": "Austria",
+  "x": 488.2,
+  "y": 90.4
+ },
+ {
+  "iso": "HU",
+  "name": "Hungary",
+  "admin": "Hungary",
+  "x": 500.1,
+  "y": 92
+ },
+ {
+  "iso": "MD",
+  "name": "Moldova",
+  "admin": "Moldova",
+  "x": 520.8,
+  "y": 91.2
+ },
+ {
+  "iso": "RO",
+  "name": "Romania",
+  "admin": "Romania",
+  "x": 511.2,
+  "y": 95.6
+ },
+ {
+  "iso": "LT",
+  "name": "Lithuania",
+  "admin": "Lithuania",
+  "x": 510.8,
+  "y": 72.2
+ },
+ {
+  "iso": "LV",
+  "name": "Latvia",
+  "admin": "Latvia",
+  "x": 516.4,
+  "y": 68.6
+ },
+ {
+  "iso": "EE",
+  "name": "Estonia",
+  "admin": "Estonia",
+  "x": 516,
+  "y": 63.6
+ },
+ {
+  "iso": "DE",
+  "name": "Germany",
+  "admin": "Germany",
+  "x": 474.2,
+  "y": 82.1
+ },
+ {
+  "iso": "BG",
+  "name": "Bulgaria",
+  "admin": "Bulgaria",
+  "x": 509.9,
+  "y": 103.5
+ },
+ {
+  "iso": "GR",
+  "name": "Greece",
+  "admin": "Greece",
+  "x": 504,
+  "y": 111
+ },
+ {
+  "iso": "TR",
+  "name": "Turkey",
+  "admin": "Turkey",
+  "x": 532.4,
+  "y": 112.7
+ },
+ {
+  "iso": "AL",
+  "name": "Albania",
+  "admin": "Albania",
+  "x": 500,
+  "y": 108.2
+ },
+ {
+  "iso": "HR",
+  "name": "Croatia",
+  "admin": "Croatia",
+  "x": 490.7,
+  "y": 95.6
+ },
+ {
+  "iso": "CH",
+  "name": "Switzerland",
+  "admin": "Switzerland",
+  "x": 469.1,
+  "y": 93.2
+ },
+ {
+  "iso": "LU",
+  "name": "Luxembourg",
+  "admin": "Luxembourg",
+  "x": 465,
+  "y": 85.5
+ },
+ {
+  "iso": "BE",
+  "name": "Belgium",
+  "admin": "Belgium",
+  "x": 461.7,
+  "y": 83.3
+ },
+ {
+  "iso": "NL",
+  "name": "Netherlands",
+  "admin": "Netherlands",
+  "x": 463,
+  "y": 79.3
+ },
+ {
+  "iso": "PT",
+  "name": "Portugal",
+  "admin": "Portugal",
+  "x": 430.5,
+  "y": 108
+ },
+ {
+  "iso": "ES",
+  "name": "Spain",
+  "admin": "Spain",
+  "x": 440.6,
+  "y": 110.4
+ },
+ {
+  "iso": "IE",
+  "name": "Ireland",
+  "admin": "Ireland",
+  "x": 430,
+  "y": 77.3
+ },
+ {
+  "iso": "NC",
+  "name": "New Caledonia",
+  "admin": "New Caledonia",
+  "x": 863.9,
+  "y": 263.2
+ },
+ {
+  "iso": "SB",
+  "name": "Solomon Is.",
+  "admin": "Solomon Islands",
+  "x": 847.9,
+  "y": 229.8
+ },
+ {
+  "iso": "NZ",
+  "name": "New Zealand",
+  "admin": "New Zealand",
+  "x": 872.4,
+  "y": 323.1
+ },
+ {
+  "iso": "AU",
+  "name": "Australia",
+  "admin": "Australia",
+  "x": 783.6,
+  "y": 268.9
+ },
+ {
+  "iso": "LK",
+  "name": "Sri Lanka",
+  "admin": "Sri Lanka",
+  "x": 651.9,
+  "y": 191.1
+ },
+ {
+  "iso": "CN",
+  "name": "China",
+  "admin": "China",
+  "x": 724.8,
+  "y": 129.1
+ },
+ {
+  "iso": "CN-TW",
+  "name": "Taiwan",
+  "admin": "Taiwan",
+  "x": 751.9,
+  "y": 151.3
+ },
+ {
+  "iso": "IT",
+  "name": "Italy",
+  "admin": "Italy",
+  "x": 477.5,
+  "y": 97.4
+ },
+ {
+  "iso": "DK",
+  "name": "Denmark",
+  "admin": "Denmark",
+  "x": 472.5,
+  "y": 69.6
+ },
+ {
+  "iso": "GB",
+  "name": "United Kingdom",
+  "admin": "United Kingdom",
+  "x": 446.2,
+  "y": 78.2
+ },
+ {
+  "iso": "IS",
+  "name": "Iceland",
+  "admin": "Iceland",
+  "x": 402.6,
+  "y": 47.8
+ },
+ {
+  "iso": "AZ",
+  "name": "Azerbaijan",
+  "admin": "Azerbaijan",
+  "x": 567.4,
+  "y": 109.4
+ },
+ {
+  "iso": "GE",
+  "name": "Georgia",
+  "admin": "Georgia",
+  "x": 556,
+  "y": 103.9
+ },
+ {
+  "iso": "PH",
+  "name": "Philippines",
+  "admin": "Philippines",
+  "x": 753.6,
+  "y": 167.1
+ },
+ {
+  "iso": "MY",
+  "name": "Malaysia",
+  "admin": "Malaysia",
+  "x": 735,
+  "y": 203.2
+ },
+ {
+  "iso": "BN",
+  "name": "Brunei",
+  "admin": "Brunei",
+  "x": 737.5,
+  "y": 198.2
+ },
+ {
+  "iso": "SI",
+  "name": "Slovenia",
+  "admin": "Slovenia",
+  "x": 487.2,
+  "y": 94.9
+ },
+ {
+  "iso": "FI",
+  "name": "Finland",
+  "admin": "Finland",
+  "x": 517.7,
+  "y": 52.2
+ },
+ {
+  "iso": "SK",
+  "name": "Slovakia",
+  "admin": "Slovakia",
+  "x": 498,
+  "y": 87.9
+ },
+ {
+  "iso": "CZ",
+  "name": "Czechia",
+  "admin": "Czechia",
+  "x": 485.9,
+  "y": 85.4
+ },
+ {
+  "iso": "ER",
+  "name": "Eritrea",
+  "admin": "Eritrea",
+  "x": 544.6,
+  "y": 169.4
+ },
+ {
+  "iso": "JP",
+  "name": "Japan",
+  "admin": "Japan",
+  "x": 797.7,
+  "y": 119.5
+ },
+ {
+  "iso": "PY",
+  "name": "Paraguay",
+  "admin": "Paraguay",
+  "x": 300,
+  "y": 264
+ },
+ {
+  "iso": "YE",
+  "name": "Yemen",
+  "admin": "Yemen",
+  "x": 562.5,
+  "y": 172
+ },
+ {
+  "iso": "SA",
+  "name": "Saudi Arabia",
+  "admin": "Saudi Arabia",
+  "x": 562.9,
+  "y": 151.2
+ },
+ {
+  "iso": "CY",
+  "name": "N. Cyprus",
+  "admin": "Northern Cyprus",
+  "x": 534.1,
+  "y": 122
+ },
+ {
+  "iso": "CY",
+  "name": "Cyprus",
+  "admin": "Cyprus",
+  "x": 532.4,
+  "y": 122.9
+ },
+ {
+  "iso": "MA",
+  "name": "Morocco",
+  "admin": "Morocco",
+  "x": 432,
+  "y": 130.9
+ },
+ {
+  "iso": "EG",
+  "name": "Egypt",
+  "admin": "Egypt",
+  "x": 522.8,
+  "y": 144.1
+ },
+ {
+  "iso": "LY",
+  "name": "Libya",
+  "admin": "Libya",
+  "x": 502.1,
+  "y": 144.1
+ },
+ {
+  "iso": "ET",
+  "name": "Ethiopia",
+  "admin": "Ethiopia",
+  "x": 545.9,
+  "y": 188.3
+ },
+ {
+  "iso": "DJ",
+  "name": "Djibouti",
+  "admin": "Djibouti",
+  "x": 555.7,
+  "y": 181.1
+ },
+ {
+  "iso": "SO",
+  "name": "Somaliland",
+  "admin": "Somaliland",
+  "x": 568,
+  "y": 186.1
+ },
+ {
+  "iso": "UG",
+  "name": "Uganda",
+  "admin": "Uganda",
+  "x": 532.6,
+  "y": 205.2
+ },
+ {
+  "iso": "RW",
+  "name": "Rwanda",
+  "admin": "Rwanda",
+  "x": 525.6,
+  "y": 214.7
+ },
+ {
+  "iso": "BA",
+  "name": "Bosnia and Herz.",
+  "admin": "Bosnia and Herzegovina",
+  "x": 495.5,
+  "y": 99.9
+ },
+ {
+  "iso": "MK",
+  "name": "North Macedonia",
+  "admin": "North Macedonia",
+  "x": 503.7,
+  "y": 106
+ },
+ {
+  "iso": "RS",
+  "name": "Serbia",
+  "admin": "Republic of Serbia",
+  "x": 501.3,
+  "y": 99
+ },
+ {
+  "iso": "ME",
+  "name": "Montenegro",
+  "admin": "Montenegro",
+  "x": 497.8,
+  "y": 103.1
+ },
+ {
+  "iso": "XK",
+  "name": "Kosovo",
+  "admin": "Kosovo",
+  "x": 502.1,
+  "y": 103.6
+ },
+ {
+  "iso": "TT",
+  "name": "Trinidad and Tobago",
+  "admin": "Trinidad and Tobago",
+  "x": 296.8,
+  "y": 183.9
+ },
+ {
+  "iso": "SS",
+  "name": "S. Sudan",
+  "admin": "South Sudan",
+  "x": 525.3,
+  "y": 192.3
+ }
+]

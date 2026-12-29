@@ -1,0 +1,422 @@
+---
+layout: page
+title: "Analytics"
+permalink: /analytics/
+---
+
+<div class="analytics">
+  <p class="analytics-lede">
+    A live view of where {{ site.title }} is read from. Circles mark countries
+    with visitors; the larger the circle, the more visitors. The dotted backdrop
+    is the world's land mass, drawn from public-domain map data.
+  </p>
+
+  <div class="analytics-stats" id="analytics-stats" aria-live="polite">
+    <div class="stat-card"><span class="stat-label">Total visitors</span><span class="stat-value" data-stat="total">–</span></div>
+    <div class="stat-card"><span class="stat-label">Countries</span><span class="stat-value" data-stat="countries">–</span></div>
+    <div class="stat-card"><span class="stat-label">Top country</span><span class="stat-value" data-stat="top">–</span></div>
+    <div class="stat-card"><span class="stat-label">Updated</span><span class="stat-value" data-stat="updated">–</span></div>
+  </div>
+
+  <figure class="analytics-map-card">
+    <figcaption class="analytics-map-head">
+      <span class="analytics-map-title">Visitors by country</span>
+      <span class="analytics-legend" aria-hidden="true">
+        <span class="legend-dot legend-dot--sm"></span>few
+        <span class="legend-dot legend-dot--lg"></span>many
+      </span>
+    </figcaption>
+
+    <div class="analytics-map-holder"
+         data-dots-url="{{ '/assets/analytics/world-dots.json' | relative_url }}"
+         data-centroids-url="{{ '/assets/analytics/country-centroids.json' | relative_url }}"
+         data-visitors-url="{{ '/assets/analytics/visitors.json' | relative_url }}">
+      <svg class="analytics-svg" viewBox="0 0 900 350" role="img"
+           aria-label="World map showing visitor counts by country"
+           preserveAspectRatio="xMidYMid meet">
+        <path class="analytics-dots" id="analytics-dots" d=""></path>
+        <g class="analytics-markers" id="analytics-markers"></g>
+      </svg>
+      <div class="analytics-tooltip" id="analytics-tooltip" role="status" hidden></div>
+      <p class="analytics-empty" id="analytics-empty" hidden>No visitor data yet — check back soon.</p>
+    </div>
+  </figure>
+
+  <p class="analytics-note">
+    Counts come from a scheduled export of
+    <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>
+    locations data and are refreshed automatically.
+  </p>
+</div>
+
+<style>
+  .analytics { display: block; }
+  .analytics-lede {
+    color: var(--muted);
+    max-width: 62ch;
+    margin-bottom: 22px;
+  }
+
+  /* --- stat cards --- */
+  .analytics-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .stat-value {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  /* --- map card --- */
+  .analytics-map-card {
+    margin: 0 0 18px;
+    padding: 16px 16px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .analytics-map-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    padding: 0 4px;
+  }
+  .analytics-map-title {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .analytics-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .legend-dot {
+    display: inline-block;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.9;
+  }
+  .legend-dot--sm { width: 7px; height: 7px; }
+  .legend-dot--lg { width: 15px; height: 15px; }
+
+  .analytics-map-holder {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 60%);
+  }
+  .analytics-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Dotted land mass */
+  .analytics-dots {
+    fill: var(--muted);
+    opacity: 0.42;
+  }
+
+  /* Visitor markers */
+  .analytics-markers circle {
+    fill: var(--accent);
+    stroke: var(--bg-base);
+    stroke-width: 1;
+    fill-opacity: 0.92;
+    cursor: pointer;
+    transition: fill-opacity 0.15s ease, transform 0.15s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .analytics-markers circle:hover,
+  .analytics-markers circle.is-active {
+    fill-opacity: 1;
+    stroke: var(--accent-2);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .analytics-markers circle {
+      animation: marker-pop 0.4s ease backwards;
+    }
+    @keyframes marker-pop {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+  }
+
+  /* Tooltip */
+  .analytics-tooltip {
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+    padding: 7px 11px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    font-size: 0.85rem;
+    line-height: 1.35;
+    white-space: nowrap;
+    transform: translate(-50%, calc(-100% - 12px));
+    opacity: 0;
+    transition: opacity 0.12s ease;
+  }
+  .analytics-tooltip.is-visible { opacity: 1; }
+  .analytics-tooltip .tip-count {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .analytics-empty {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .analytics-note {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 560px) {
+    .analytics-map-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .stat-value { font-size: 1.15rem; }
+  }
+</style>
+
+<script>
+  (function () {
+    "use strict";
+
+    var holder = document.querySelector(".analytics-map-holder");
+    if (!holder) return;
+
+    var dotsUrl = holder.getAttribute("data-dots-url");
+    var centroidsUrl = holder.getAttribute("data-centroids-url");
+    var visitorsUrl = holder.getAttribute("data-visitors-url");
+
+    var dotsPath = document.getElementById("analytics-dots");
+    var markersLayer = document.getElementById("analytics-markers");
+    var tooltip = document.getElementById("analytics-tooltip");
+    var emptyMsg = document.getElementById("analytics-empty");
+    var holderEl = document.querySelector(".analytics-map-holder");
+
+    var SVGNS = "http://www.w3.org/2000/svg";
+
+    function fetchJSON(url) {
+      return fetch(url, { cache: "no-cache" }).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status + " for " + url);
+        return r.json();
+      });
+    }
+
+    // Build a single <path> "d" string of circles (one subpath per dot).
+    function dotsToPathD(points, r) {
+      var d = [];
+      var dd = (2 * r).toFixed(2);
+      var rr = r.toFixed(2);
+      for (var i = 0; i < points.length; i++) {
+        var x = points[i][0], y = points[i][1];
+        d.push(
+          "M", (x - r).toFixed(2), ",", y.toFixed(2),
+          "a", rr, ",", rr, " 0 1,0 ", dd, ",0",
+          "a", rr, ",", rr, " 0 1,0 ", (-2 * r).toFixed(2), ",0"
+        );
+      }
+      return d.join("");
+    }
+
+    function numberFormat(n) {
+      try { return new Intl.NumberFormat().format(n); }
+      catch (e) { return String(n); }
+    }
+
+    function showTooltip(evt, html) {
+      tooltip.innerHTML = html;
+      tooltip.hidden = false;
+      tooltip.classList.add("is-visible");
+      moveTooltip(evt);
+    }
+    function moveTooltip(evt) {
+      var rect = holderEl.getBoundingClientRect();
+      var x = evt.clientX - rect.left;
+      var y = evt.clientY - rect.top;
+      // Keep the tooltip inside the holder horizontally.
+      var half = tooltip.offsetWidth / 2;
+      if (x < half + 4) x = half + 4;
+      if (x > rect.width - half - 4) x = rect.width - half - 4;
+      tooltip.style.left = x + "px";
+      tooltip.style.top = y + "px";
+    }
+    function hideTooltip() {
+      tooltip.classList.remove("is-visible");
+      tooltip.hidden = true;
+    }
+
+    function renderStats(locations, generatedAt) {
+      var total = 0;
+      var top = null;
+      for (var i = 0; i < locations.length; i++) {
+        total += locations[i].count;
+        if (!top || locations[i].count > top.count) top = locations[i];
+      }
+      var set = function (key, val) {
+        var el = document.querySelector('[data-stat="' + key + '"]');
+        if (el) el.textContent = val;
+      };
+      set("total", numberFormat(total));
+      set("countries", numberFormat(locations.length));
+      set("top", top ? top.name + " (" + numberFormat(top.count) + ")" : "–");
+      var updated = "–";
+      if (generatedAt) {
+        var dt = new Date(generatedAt);
+        if (!isNaN(dt)) {
+          updated = dt.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+        }
+      }
+      set("updated", updated);
+    }
+
+    function renderMarkers(locations, centroidByIso) {
+      // Sort so larger circles are drawn first (smaller ones stay on top/hoverable).
+      var sorted = locations.slice().sort(function (a, b) { return b.count - a.count; });
+      var maxCount = sorted.length ? sorted[0].count : 1;
+      if (maxCount < 1) maxCount = 1;
+
+      var frag = document.createDocumentFragment();
+      var placed = 0;
+
+      for (var i = 0; i < sorted.length; i++) {
+        var loc = sorted[i];
+        var c = centroidByIso[loc.id];
+        if (!c) continue; // no centroid for this country — skip
+
+        var t = Math.sqrt(loc.count / maxCount);
+        var r = 3 + 11 * t;           // radius range ~3..14
+        if (r > 14) r = 14;
+        if (r < 3) r = 3;
+
+        var circle = document.createElementNS(SVGNS, "circle");
+        circle.setAttribute("cx", c.x);
+        circle.setAttribute("cy", c.y);
+        circle.setAttribute("r", r.toFixed(2));
+        circle.setAttribute("tabindex", "0");
+        circle.setAttribute("role", "img");
+        var label = loc.name + ": " + numberFormat(loc.count) +
+          (loc.count === 1 ? " visitor" : " visitors");
+        circle.setAttribute("aria-label", label);
+
+        (function (circle, loc, label) {
+          function onEnter(evt) {
+            circle.classList.add("is-active");
+            showTooltip(evt,
+              '<strong>' + escapeHTML(loc.name) + '</strong><br>' +
+              '<span class="tip-count">' + numberFormat(loc.count) + '</span> ' +
+              (loc.count === 1 ? "visitor" : "visitors"));
+          }
+          function onMove(evt) { moveTooltip(evt); }
+          function onLeave() {
+            circle.classList.remove("is-active");
+            hideTooltip();
+          }
+          circle.addEventListener("pointerenter", onEnter);
+          circle.addEventListener("pointermove", onMove);
+          circle.addEventListener("pointerleave", onLeave);
+          // Touch / keyboard support
+          circle.addEventListener("focus", function (evt) {
+            var rect = circle.getBoundingClientRect();
+            var hostRect = holderEl.getBoundingClientRect();
+            showTooltip({
+              clientX: rect.left + rect.width / 2,
+              clientY: rect.top
+            }, '<strong>' + escapeHTML(loc.name) + '</strong><br>' +
+               '<span class="tip-count">' + numberFormat(loc.count) + '</span> ' +
+               (loc.count === 1 ? "visitor" : "visitors"));
+            void hostRect;
+          });
+          circle.addEventListener("blur", onLeave);
+        })(circle, loc, label);
+
+        frag.appendChild(circle);
+        placed++;
+      }
+
+      markersLayer.appendChild(frag);
+      return placed;
+    }
+
+    function escapeHTML(s) {
+      return String(s).replace(/[&<>"']/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+      });
+    }
+
+    Promise.all([
+      fetchJSON(dotsUrl),
+      fetchJSON(centroidsUrl),
+      fetchJSON(visitorsUrl).catch(function () { return { generated_at: null, locations: [] }; })
+    ]).then(function (results) {
+      var dots = results[0];
+      var centroids = results[1];
+      var visitors = results[2];
+
+      // Dots
+      dotsPath.setAttribute("d", dotsToPathD(dots, 1.25));
+
+      // Centroid lookup by ISO alpha-2 (uppercase).
+      var centroidByIso = {};
+      for (var i = 0; i < centroids.length; i++) {
+        if (centroids[i].iso) centroidByIso[centroids[i].iso.toUpperCase()] = centroids[i];
+      }
+
+      var locations = (visitors && visitors.locations) || [];
+      // Normalise + filter to positive counts.
+      locations = locations
+        .filter(function (l) { return l && l.id && l.count > 0; })
+        .map(function (l) { return { id: String(l.id).toUpperCase(), name: l.name || l.id, count: l.count }; });
+
+      renderStats(locations, visitors && visitors.generated_at);
+
+      var placed = renderMarkers(locations, centroidByIso);
+      if (locations.length === 0 || placed === 0) {
+        emptyMsg.hidden = false;
+      }
+    }).catch(function (err) {
+      // Graceful failure: keep the page usable, surface a hint.
+      emptyMsg.hidden = false;
+      emptyMsg.textContent = "Could not load visitor data.";
+      if (window.console) console.error("analytics:", err);
+    });
+  })();
+</script>

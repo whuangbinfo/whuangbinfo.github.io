@@ -7,6 +7,11 @@ theme: minima
 minima:
   skin: light
 
+# GoatCounter analytics site code - the subdomain of https://<code>.goatcounter.com
+# (e.g. if your dashboard is https://acme.goatcounter.com, set `goatcounter: acme`).
+# Uncomment and set it to activate visitor tracking on the site.
+# goatcounter: your-site-code
+
 author: "Winston Huang"
 email: "winstonhyh@live.com"
 location: "Houston, TX"

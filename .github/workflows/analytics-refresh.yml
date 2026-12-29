@@ -1,0 +1,66 @@
+name: Refresh analytics visitor data
+
+# Pulls fresh visitor-location data from GoatCounter and commits it so the
+# /analytics/ map stays current. Uses the structured /api/v0/stats/locations
+# endpoint (plain JSON, no export/poll), so a daily schedule is trivial.
+on:
+  schedule:
+    - cron: "30 5 * * *" # daily at 05:30 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write # commit + push the refreshed visitors.json
+  actions: write # trigger the Pages deploy workflow after updating
+
+# Never run two refreshes at once.
+concurrency:
+  group: analytics-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch visitor locations from GoatCounter
+        env:
+          GOATCOUNTER_SITE: ${{ secrets.GOATCOUNTER_SITE }}
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+          # Optional overrides (uncomment to use):
+          # GOATCOUNTER_USER: ${{ secrets.GOATCOUNTER_USER }}
+          # GOATCOUNTER_LOOKBACK_DAYS: "30"
+        run: node tools/fetch-visitors.mjs
+
+      - name: Commit, push, and redeploy if data changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -f assets/analytics/visitors.json ]; then
+            echo "No visitors.json produced (script skipped or failed) - nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/analytics/visitors.json
+          if git diff --staged --quiet; then
+            echo "visitors.json unchanged - nothing to commit."
+            exit 0
+          fi
+          git commit -m "chore(analytics): refresh visitors.json from GoatCounter"
+          git push
+          echo "Pushed refreshed visitors.json."
+          # Pushes made with GITHUB_TOKEN do not trigger other workflows, so kick
+          # the Pages deploy explicitly. (workflow_dispatch is the documented
+          # exception to that restriction, so the token is allowed to do this.)
+          if gh workflow run jekyll-gh-pages.yml --repo "$GITHUB_REPOSITORY" --ref main; then
+            echo "Triggered Pages deploy."
+          else
+            echo "::warning::Could not trigger the Pages deploy; visitors.json is committed and will go live on the next deploy."
+          fi
