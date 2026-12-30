@@ -2,7 +2,7 @@
 /**
  * gen-analytics-map.mjs
  *
- * Build-time generator for the /analytics/ page map assets.
+ * Build-time generator for the footer visitor widget's map assets.
  *
  * Reads a Natural Earth 110m admin-0 countries GeoJSON and produces two JSON
  * files under assets/analytics/:

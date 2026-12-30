@@ -4,8 +4,10 @@ This wires up two things:
 
 1. **Visitor tracking** on the site (GoatCounter's counting script).
 2. **A scheduled refresh** that pulls visitor *location* data from GoatCounter and
-   commits it, so the [`/analytics/`](../analytics.html) map stays current without
-   any manual work.
+   commits it, so the small footer visitor widget stays current without any
+   manual work. The widget is not a standalone page: it stays hidden until a
+   reader scrolls to the very bottom of a page, then reveals a compact
+   stats line and mini map (its data is fetched lazily, only on reveal).
 
 ```
 visitor browser
@@ -19,7 +21,7 @@ GoatCounter  ──(GET /api/v0/stats/locations, paged)──  tools/fetch-visit
                               (analytics-refresh.yml commits + pushes,
                                then triggers the Pages deploy)
                                                                 v
-                                          https://whuangbinfo.github.io/analytics/
+                                          footer visitor widget (all pages)
 ```
 
 ## Files
@@ -28,6 +30,8 @@ GoatCounter  ──(GET /api/v0/stats/locations, paged)──  tools/fetch-visit
 | --- | --- |
 | `_includes/head.html` | Adds the GoatCounter counting script (gated on `site.goatcounter`). |
 | `_config.yml` | `goatcounter:` key holds your site code (used by the head include). |
+| `_includes/visitor-widget.html` | Small footer widget: hidden until the bottom of the page is reached, then shows total / countries / top country + a mini dotted world map. |
+| `_includes/footer.html` | Includes the visitor widget at the very bottom of every page. |
 | `tools/fetch-visitors.mjs` | Pulls per-country visitor counts from the GoatCounter stats API, writes `visitors.json`. |
 | `.github/workflows/analytics-refresh.yml` | Daily job: runs the fetch script, commits + pushes, triggers a deploy. |
 | `assets/analytics/visitors.json` | The data the map reads. Sample data ships in the repo so the map renders before the first real refresh. |
@@ -91,8 +95,8 @@ $env:GOATCOUNTER_TOKEN = "your-api-token"
 node tools/fetch-visitors.mjs
 ```
 
-This rewrites `assets/analytics/visitors.json`. Run `jekyll serve` (or just open
-the built `/analytics/` page) to confirm the map populates. Requires Node 18+.
+This rewrites `assets/analytics/visitors.json`. Run `jekyll serve` and scroll
+to the bottom of any page to confirm the widget populates. Requires Node 18+.
 
 If the secrets are not set, the script exits cleanly without writing anything, so
 the scheduled workflow is a harmless no-op.

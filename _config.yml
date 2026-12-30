@@ -1,7 +1,7 @@
 title: "Winston Huang"
 description: "Bioinformatics • Cancer Research • Spatial Omics"
 baseurl: ""
-url: "whuangbinfo.github.io"
+url: "https://whuangbinfo.github.io"
 
 theme: minima
 minima:

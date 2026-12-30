@@ -1,0 +1,276 @@
+{% comment %}
+  Small visitor-stats widget for the footer.
+
+  Hidden by default. It only appears once the visitor reaches (near) the
+  very bottom of the page, and its map / visitor data are fetched lazily
+  at that moment — so ordinary scrolling never pays for it. Styles live
+  in assets/main.scss (.visitor-widget). With JavaScript disabled the
+  <noscript> block below shows it statically at the bottom of the footer.
+{% endcomment %}
+<noscript><style>.visitor-widget { display: block !important; }</style></noscript>
+
+<div class="visitor-widget" id="visitor-widget">
+  <div class="wrapper visitor-widget-inner">
+    <p class="visitor-widget-line">
+      <span class="visitor-widget-label">Visitors</span>
+      <span data-widget-stat="total">–</span>&nbsp;from&nbsp;<span data-widget-stat="countries">–</span>&nbsp;countries
+      &middot; top:&nbsp;<span data-widget-stat="top">–</span>
+      &middot; updated&nbsp;<span data-widget-stat="updated">–</span>
+    </p>
+
+    <div class="visitor-widget-map-holder"
+         data-dots-url="{{ '/assets/analytics/world-dots.json' | relative_url }}"
+         data-centroids-url="{{ '/assets/analytics/country-centroids.json' | relative_url }}"
+         data-visitors-url="{{ '/assets/analytics/visitors.json' | relative_url }}">
+      <svg class="visitor-widget-svg" viewBox="0 0 900 350" role="img"
+           aria-label="World map showing visitor counts by country"
+           preserveAspectRatio="xMidYMid meet">
+        <path class="visitor-widget-dots" id="visitor-widget-dots" d=""></path>
+        <g class="visitor-widget-markers" id="visitor-widget-markers"></g>
+      </svg>
+      <div class="visitor-widget-tooltip" id="visitor-widget-tooltip" role="status" hidden></div>
+      <p class="visitor-widget-empty" id="visitor-widget-empty" hidden>No visitor data yet — check back soon.</p>
+    </div>
+
+    <p class="visitor-widget-note">
+      Counts come from a scheduled export of
+      <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>
+      locations data and are refreshed automatically.
+    </p>
+  </div>
+</div>
+
+<script>
+  (function () {
+    "use strict";
+
+    var widget = document.getElementById("visitor-widget");
+    if (!widget || widget.dataset.ready) return;
+    widget.dataset.ready = "1";
+
+    var revealed = false;
+    var ticking = false;
+    // Reveal a little before the absolute bottom so the widget is already
+    // on screen when the scroll finishes, rather than pushing the page
+    // taller underneath the reader.
+    var BOTTOM_TOLERANCE_PX = 120;
+
+    function atBottom() {
+      var doc = document.documentElement;
+      var remaining = doc.scrollHeight - (window.scrollY + window.innerHeight);
+      return remaining <= BOTTOM_TOLERANCE_PX;
+    }
+
+    function reveal() {
+      if (revealed) return;
+      revealed = true;
+      widget.classList.add("is-visible");
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", check);
+      loadData();
+    }
+
+    function check() {
+      if (!revealed && atBottom()) reveal();
+    }
+
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        ticking = false;
+        check();
+      });
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", check);
+    // Short pages may already be "at the bottom" on load.
+    check();
+
+    /* ------------------------------------------------ data + rendering */
+
+    function fetchJSON(url) {
+      return fetch(url, { cache: "no-cache" }).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status + " for " + url);
+        return r.json();
+      });
+    }
+
+    function numberFormat(n) {
+      try { return new Intl.NumberFormat().format(n); }
+      catch (e) { return String(n); }
+    }
+
+    function escapeHTML(s) {
+      return String(s).replace(/[&<>"']/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+      });
+    }
+
+    // Build a single <path> "d" string of circles (one subpath per dot).
+    function dotsToPathD(points, r) {
+      var d = [];
+      var dd = (2 * r).toFixed(2);
+      var rr = r.toFixed(2);
+      for (var i = 0; i < points.length; i++) {
+        var x = points[i][0], y = points[i][1];
+        d.push(
+          "M", (x - r).toFixed(2), ",", y.toFixed(2),
+          "a", rr, ",", rr, " 0 1,0 ", dd, ",0",
+          "a", rr, ",", rr, " 0 1,0 ", (-2 * r).toFixed(2), ",0"
+        );
+      }
+      return d.join("");
+    }
+
+    function renderStats(locations, generatedAt) {
+      var total = 0, top = null, i;
+      for (i = 0; i < locations.length; i++) {
+        total += locations[i].count;
+        if (!top || locations[i].count > top.count) top = locations[i];
+      }
+      var set = function (key, val) {
+        var el = widget.querySelector('[data-widget-stat="' + key + '"]');
+        if (el) el.textContent = val;
+      };
+      set("total", numberFormat(total));
+      set("countries", numberFormat(locations.length));
+      set("top", top ? top.name : "–");
+      var updated = "–";
+      if (generatedAt) {
+        var dt = new Date(generatedAt);
+        if (!isNaN(dt)) {
+          updated = dt.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+        }
+      }
+      set("updated", updated);
+    }
+
+    function loadData() {
+      var holder = widget.querySelector(".visitor-widget-map-holder");
+      if (!holder) return;
+
+      var dotsPath = document.getElementById("visitor-widget-dots");
+      var markersLayer = document.getElementById("visitor-widget-markers");
+      var tooltip = document.getElementById("visitor-widget-tooltip");
+      var emptyMsg = document.getElementById("visitor-widget-empty");
+      var SVGNS = "http://www.w3.org/2000/svg";
+
+      function showTooltip(evt, html) {
+        tooltip.innerHTML = html;
+        tooltip.hidden = false;
+        tooltip.classList.add("is-visible");
+        moveTooltip(evt);
+      }
+      function moveTooltip(evt) {
+        var rect = holder.getBoundingClientRect();
+        var x = evt.clientX - rect.left;
+        var y = evt.clientY - rect.top;
+        var half = tooltip.offsetWidth / 2;
+        if (x < half + 4) x = half + 4;
+        if (x > rect.width - half - 4) x = rect.width - half - 4;
+        tooltip.style.left = x + "px";
+        tooltip.style.top = y + "px";
+      }
+      function hideTooltip() {
+        tooltip.classList.remove("is-visible");
+        tooltip.hidden = true;
+      }
+
+      function renderMarkers(locations, centroidByIso) {
+        // Larger circles first so smaller ones stay on top / hoverable.
+        var sorted = locations.slice().sort(function (a, b) { return b.count - a.count; });
+        var maxCount = sorted.length ? sorted[0].count : 1;
+        if (maxCount < 1) maxCount = 1;
+
+        var frag = document.createDocumentFragment();
+        var placed = 0;
+
+        for (var i = 0; i < sorted.length; i++) {
+          var loc = sorted[i];
+          var c = centroidByIso[loc.id];
+          if (!c) continue;
+
+          // Radii are enlarged vs. the old full page: the mini map is
+          // displayed much narrower, so markers need to stay visible.
+          var t = Math.sqrt(loc.count / maxCount);
+          var r = 6 + 14 * t; // radius range ~6..20 in viewBox units
+          if (r > 20) r = 20;
+          if (r < 6) r = 6;
+
+          var circle = document.createElementNS(SVGNS, "circle");
+          circle.setAttribute("cx", c.x);
+          circle.setAttribute("cy", c.y);
+          circle.setAttribute("r", r.toFixed(2));
+          circle.setAttribute("tabindex", "0");
+          circle.setAttribute("role", "img");
+          circle.setAttribute("aria-label",
+            loc.name + ": " + numberFormat(loc.count) +
+            (loc.count === 1 ? " visitor" : " visitors"));
+
+          (function (circle, loc) {
+            function describe() {
+              return '<strong>' + escapeHTML(loc.name) + '</strong><br>' +
+                '<span class="tip-count">' + numberFormat(loc.count) + '</span> ' +
+                (loc.count === 1 ? "visitor" : "visitors");
+            }
+            circle.addEventListener("pointerenter", function (evt) {
+              circle.classList.add("is-active");
+              showTooltip(evt, describe());
+            });
+            circle.addEventListener("pointermove", moveTooltip);
+            circle.addEventListener("pointerleave", function () {
+              circle.classList.remove("is-active");
+              hideTooltip();
+            });
+            circle.addEventListener("focus", function () {
+              var rect = circle.getBoundingClientRect();
+              showTooltip({ clientX: rect.left + rect.width / 2, clientY: rect.top }, describe());
+            });
+            circle.addEventListener("blur", function () {
+              circle.classList.remove("is-active");
+              hideTooltip();
+            });
+          })(circle, loc);
+
+          frag.appendChild(circle);
+          placed++;
+        }
+
+        markersLayer.appendChild(frag);
+        return placed;
+      }
+
+      Promise.all([
+        fetchJSON(holder.getAttribute("data-dots-url")),
+        fetchJSON(holder.getAttribute("data-centroids-url")),
+        fetchJSON(holder.getAttribute("data-visitors-url"))
+          .catch(function () { return { generated_at: null, locations: [] }; })
+      ]).then(function (results) {
+        dotsPath.setAttribute("d", dotsToPathD(results[0], 1.6));
+
+        var centroidByIso = {};
+        for (var i = 0; i < results[1].length; i++) {
+          if (results[1][i].iso) centroidByIso[results[1][i].iso.toUpperCase()] = results[1][i];
+        }
+
+        var visitors = results[2] || {};
+        var locations = ((visitors.locations) || [])
+          .filter(function (l) { return l && l.id && l.count > 0; })
+          .map(function (l) {
+            return { id: String(l.id).toUpperCase(), name: l.name || l.id, count: l.count };
+          });
+
+        renderStats(locations, visitors.generated_at);
+        if (locations.length === 0 || renderMarkers(locations, centroidByIso) === 0) {
+          emptyMsg.hidden = false;
+        }
+      }).catch(function (err) {
+        emptyMsg.hidden = false;
+        emptyMsg.textContent = "Could not load visitor data.";
+        if (window.console) console.error("visitor-widget:", err);
+      });
+    }
+  })();
+</script>

@@ -16,7 +16,6 @@
       <a href="{{ "/research/" | relative_url }}">Research</a>
       <a href="{{ "/cv/" | relative_url }}">CV</a>
       <a href="{{ "/contact/" | relative_url }}">Contact</a>
-      <a href="{{ "/analytics/" | relative_url }}">Analytics</a>
     </nav>
 
     <div class="footer-col">
@@ -32,4 +31,6 @@
     <p>&copy; {{ 'now' | date: "%Y" }} {{ site.title | escape }} &middot; {{ site.location | escape }}</p>
     <p>Built with Jekyll &amp; Minima</p>
   </div>
+
+  {% include visitor-widget.html %}
 </footer>

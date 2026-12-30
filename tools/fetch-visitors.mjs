@@ -3,7 +3,8 @@
  * fetch-visitors.mjs
  *
  * Pulls visitor-location counts from the GoatCounter stats API and writes the
- * aggregated data consumed by the /analytics/ map page:
+ * aggregated data consumed by the small footer visitor widget
+ * (_includes/visitor-widget.html, shown only at the bottom of the page):
  *
  *   assets/analytics/visitors.json  ->  { generated_at, locations: [{ id, name, count }] }
  *
