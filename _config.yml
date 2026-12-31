@@ -12,6 +12,12 @@ minima:
 # Uncomment and set it to activate visitor tracking on the site.
 goatcounter: whuangbinfo
 
+# Show the footer visitor-stats widget (the analytics summary + map at the
+# very bottom of every page). Tracking above still runs either way, so counts
+# keep accumulating while the widget is hidden; set this to `true` once there
+# are enough views worth showing.
+show_visitor_widget: false
+
 author: "Winston Huang"
 email: "winstonhyh@live.com"
 location: "Houston, TX"

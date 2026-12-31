@@ -29,9 +29,9 @@ GoatCounter  ──(GET /api/v0/stats/locations, paged)──  tools/fetch-visit
 | File | Purpose |
 | --- | --- |
 | `_includes/head.html` | Adds the GoatCounter counting script (gated on `site.goatcounter`). |
-| `_config.yml` | `goatcounter:` key holds your site code (used by the head include). |
+| `_config.yml` | `goatcounter:` key holds your site code (used by the head include); `show_visitor_widget:` toggles the footer widget's display (tracking still runs when it is `false`). |
 | `_includes/visitor-widget.html` | Small footer widget: hidden until the bottom of the page is reached, then shows total / countries / top country + a mini dotted world map. |
-| `_includes/footer.html` | Includes the visitor widget at the very bottom of every page. |
+| `_includes/footer.html` | Includes the visitor widget at the very bottom of every page, when `show_visitor_widget` is enabled. |
 | `tools/fetch-visitors.mjs` | Pulls per-country visitor counts from the GoatCounter stats API, writes `visitors.json`. |
 | `.github/workflows/analytics-refresh.yml` | Daily job: runs the fetch script, commits + pushes, triggers a deploy. |
 | `assets/analytics/visitors.json` | The data the map reads. Sample data ships in the repo so the map renders before the first real refresh. |
