@@ -7,11 +7,11 @@ title: "Home"
   <p class="hero-eyebrow">Computational Biology &middot; Bioinformatics &middot; Precision Oncology</p>
   <h1 class="hero-title">Yung Hsing (Winston) Huang</h1>
   <p class="hero-role">
-    <strong>Translational Research Scientist &amp; Bioinformatician</strong> &mdash;
+    <strong>Translational Bioinformatics Scientist</strong> &mdash;
     Senior Staff Scientist at Baylor College of Medicine
   </p>
   <p class="hero-blurb">
-    I am a Translational Research Scientist and Bioinformatician with 8+ years of combined
+    I am a Translational Bioinformatics Scientist with 8+ years of combined
     academic and biopharma industry R&amp;D experience, including 3+ years of dedicated
     full-time bioinformatics. Currently I serve as a shared bioinformatician across the
     laboratories of <strong>Dr. Bruno Di Stefano</strong> and <strong>Dr. Margaret Goodell</strong>,

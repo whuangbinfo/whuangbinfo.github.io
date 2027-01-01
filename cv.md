@@ -47,7 +47,7 @@ permalink: /cv/
 </ul>
 
 <h3>Bioinformatician — Houston Methodist Research Institute | Houston, TX | 02/2024–07/2026</h3>
-<p><em>Spatial Omics Core and Chan Lab</em></p>
+<p><em>Spatial Omics Core, Neal Cancer Center</em></p>
 <ul>
   <li>Developed BladdeR, an R/Shiny app for gene/signature prognostic assessment in public bladder cancer cohorts.</li>
   <li>Analyzed single-cell RNA-seq and Xenium spatial data to characterize CAF heterogeneity in non-muscle-invasive vs. muscle-invasive bladder cancer (Gao et al., Sci Adv, 2025; manuscript in preparation).</li>
